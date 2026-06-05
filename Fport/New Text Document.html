@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome to my world</title>
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+  <div class="scroll-graphic scroll-graphic-1"></div>
+  <div class="scroll-graphic scroll-graphic-2"></div>
+
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+  <header class="topbar">
+    <div class="brand">Welcome to my world</div>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  
+    <div class="social-top">
+      <a class="social-link" href="mailto:hello@kushwanth.com">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="4" fill="#d46a31"/><text x="12" y="16" font-size="10" font-weight="700" text-anchor="middle" fill="#fff">@</text></svg>
+        Email
+      </a>
+      <a class="social-link" href="https://github.com" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="4" fill="#222"/><text x="12" y="16" font-size="10" font-weight="700" text-anchor="middle" fill="#fff">GH</text></svg>
+        GitHub
+      </a>
+      <a class="social-link" href="https://linkedin.com" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="4" fill="#0a66c2"/><text x="12" y="16" font-size="10" font-weight="700" text-anchor="middle" fill="#fff">in</text></svg>
+        LinkedIn
+      </a>
+      
+      <a class="social-link" href="https://leetcode.com" target="_blank" rel="noopener" aria-label="LeetCode">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="4" fill="#ffa116"/><text x="12" y="16" font-size="10" font-weight="700" text-anchor="middle" fill="#fff">LC</text></svg>
+        LeetCode
+      </a>
+    </div>
+  </header>
+
+  <div class="stage" aria-hidden="true">
+    <div class="stage-bg stage-bg--1"></div>
+    <div class="stage-bg stage-bg--2"></div>
+    <div class="stage-bg--3"></div>
+  </div>
+
+  <main class="scene" id="mainScene">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="scene-inner">
+        <div class="hero-copy anim-split">
+          <span class="eyebrow" data-anim="reveal">Professional Portfolio</span>
+          <h1 data-anim="reveal">KUSHWANTH<br />SAI KUMAR</h1>
+          <p data-anim="reveal">I design modern, professional portfolio experiences with polished visuals, motion, and a strong personal brand.</p>
+          <div class="hero-actions" data-anim="reveal">
+            <a class="btn btn-primary anim-magnetic" href="#projects">View Projects</a>
+            <a class="btn btn-secondary anim-magnetic" href="#contact">Contact Me</a>
+          </div>
+        </div>
+        <div class="hero-visual anim-split" data-anim="reveal">
+          <img class="profile-img" src="me.jpg" alt="Kushwanth Sai Kumar" />
+          <div class="hero-card anim-tilt">
+            <div class="card-header">
+              <span>Portfolio Graphic</span>
+              <div class="status active">Live</div>
+            </div>
+            <div class="card-content">
+              <div class="stat">
+                <strong>4+</strong>
+                <span>Projects Completed</span>
+              </div>
+              <div class="stat">
+                <strong>100%</strong>
+                <span>Professional Look</span>
+              </div>
+            </div>
+            <div class="card-graphic"></div>
+          </div>
+        </div>
+
+        <div class="hero-shapes">
+          <span class="shape shape-1"></span>
+          <span class="shape shape-2"></span>
+          <span class="shape shape-3"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about" id="about">
+      <div class="section-head">
+        <span>About Me</span>
+        <h2>Crafting digital experiences with clarity and confidence.</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>Hello, I’m Kushwanth Sai Kumar. I am an Electronics and Communication Engineering graduate with a strong passion for technology and innovation. I have experience in Embedded Systems, IoT, Web Development, and Verilog Design, and I enjoy building practical projects that solve real-world problems. My strengths include problem-solving, teamwork, communication, and presentation skills. I am a quick learner who is always exploring new technologies and continuously improving my technical and professional abilities.</p>
+          <div class="about-details">
+            <div><strong>Field</strong><span>Electronics & Communication</span></div>
+            <div><strong>Focus</strong><span>Web Design & Cyber tools</span></div>
+          </div>
+        </div>
+        <div class="about-card">
+          <div class="about-icon">01</div>
+          <h3>Focused Design</h3>
+          <p>Every section stays balanced, readable, and visually distinct for fast scanning.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section class="section education" id="education">
+      <div class="section-head">
+        <span>Education</span>
+        <h2>Academic timeline — School → Diploma → B.Tech</h2>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item study-card reveal">
+          <strong>High School</strong>
+          <span>Geetanjali High School </span>
+          <p><strong>Points:</strong> 10.0</p>
+          <p><strong>Location:</strong> Veeravalli</p>
+        </div>
+
+        <div class="timeline-item study-card reveal">
+          <strong>Diploma</strong>
+          <span>Diploma in Electronics and communication Engineering </span>
+          <p><strong>Institution:</strong> A.A.N.M&V.V.R.S.R</p>
+          <p><strong>Branch:</strong> Electronics</p>
+          <p><strong>Percentage:</strong> 80%</p>
+          <p><strong>Location:</strong> Gudlavalleru,</p>
+        </div>
+
+        <div class="timeline-item study-card reveal">
+          <strong>B.Tech</strong>
+          <span>Electronics & Communication Engineering • Present</span>
+          <p><strong>Institution:</strong> Andhra Loyola Institute Of Engineering And Technology</p>
+          <p><strong>Branch:</strong> ECE</p>
+          <p><strong>CGPA:</strong> 8.2 </p>
+          <p><strong>Location:</strong> Vijayawada</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certificates Section -->
+    <section class="section certificates" id="certificates">
+      <div class="section-head">
+        <span>Certificates</span>
+        <h2>Verified learning highlights.</h2>
+      </div>
+
+      <div class="cert-grid">
+        <div class="cert-list" role="list">
+          <!-- Certificate 1: Hackathon -->
+          <button class="cert-item" type="button" role="listitem" data-cert-index="0" aria-label="View certificate details: 36 Hours Hackathon">
+            <div class="cert-img-container">
+              <img class="cert-preview-img" src="36hrs hackaton.jpg" alt="36 Hours Hackathon Certificate" />
+            </div>
+            <div class="cert-item__top">
+              <div class="cert-item__badge">2024</div>
+              <div class="cert-item__issuer">Hackathon Organizer</div>
+            </div>
+            <div class="cert-item__title">36 Hours Hackathon Challenge</div>
+            <div class="cert-item__meta">Skills: Problem Solving • Embedded Systems • IoT</div>
+          </button>
+
+          <!-- Certificate 2: Cyber Security (Duplicate fallback template) -->
+          <button class="cert-item" type="button" data-cert-index="1" aria-label="View certificate details: Cyber Security">
+            <div class="cert-img-container">
+              <img class="cert-preview-img" src="36hrs hackaton.jpg" alt="Cyber Security Certificate" />
+            </div>
+            <div class="cert-item__top">
+              <div class="cert-item__badge">2023</div>
+              <div class="cert-item__issuer">(Issuer) HackerRank / FreeCodeCamp</div>
+            </div>
+            <div class="cert-item__title">Cyber Security Fundamentals</div>
+            <div class="cert-item__meta">Skills: Threats • OWASP basics</div>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

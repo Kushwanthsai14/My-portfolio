@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome to my world </title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="extra_styles_3d_energy.css" />
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+  <div class="cursor-trail"></div>
+  
+  <!-- Premium Opening Animation -->
+  <div class="opening-animation" id="openingAnimation">
+    <div class="opening-content">
+      <div class="opening-logo">✦</div>
+      <div class="opening-text">Loading Portfolio</div>
+      <div class="opening-bar">
+        <div class="opening-progress" id="openingProgress"></div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Dynamic Background -->
+  <div class="dynamic-bg" id="dynamicBg"></div>
+  <div class="gradient-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  
+  <!-- Particle Container for Click Effects -->
+  <div id="particles-container"></div>
+  
+  <!-- Ripple Container -->
+  <div id="ripple-container"></div>
+  
+  <!-- Scroll Graphics -->
+  <div class="scroll-graphic scroll-graphic-1"></div>
+  <div class="scroll-graphic scroll-graphic-2"></div>
+  <div class="scroll-graphic scroll-graphic-3"></div>
+
+  <!-- Scroll Progress -->
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+  
+  <!-- Elite Option Menu Button -->
+  <button class="elite-menu-btn" id="eliteMenuBtn" aria-label="Open Elite Menu">
+    <span class="elite-menu-icon"></span>
+    <span class="elite-menu-text">OPTIONS</span>
+  </button>
+  
+  <!-- Elite Option Menu Panel -->
+  <div class="elite-menu-panel" id="eliteMenuPanel" aria-hidden="true">
+    <div class="elite-menu-header">
+      <h3>ELITE OPTIONS</h3>
+      <button class="elite-menu-close" id="eliteMenuClose" aria-label="Close">✕</button>
+    </div>
+    <div class="elite-menu-content">
+      <div class="elite-menu-section">
+        <h4>Background Theme</h4>
+        <div class="theme-options">
+          <button class="theme-option active" data-theme="whiteorange" aria-label="White Orange Theme">
+            <span class="theme-preview whiteorange"></span>
+            <span>White Orange</span>
+          </button>
+          <button class="theme-option" data-theme="professional" aria-label="Professional Theme">
+            <span class="theme-preview professional"></span>
+            <span>Professional</span>
+          </button>
+          <button class="theme-option" data-theme="creative" aria-label="Creative Theme">
+            <span class="theme-preview creative"></span>
+            <span>Creative</span>
+          </button>
+          <button class="theme-option" data-theme="luxury" aria-label="Luxury Theme">
+            <span class="theme-preview luxury"></span>
+            <span>Luxury</span>
+          </button>
+          <button class="theme-option" data-theme="cyber" aria-label="Cyber Theme">
+            <span class="theme-preview cyber"></span>
+            <span>Cyber</span>
+          </button>
+          <button class="theme-option" data-theme="nature" aria-label="Nature Theme">
+            <span class="theme-preview nature"></span>
+            <span>Nature</span>
+          </button>
+          <button class="theme-option" data-theme="elite" aria-label="Elite Theme">
+            <span class="theme-preview elite"></span>
+            <span>Elite</span>
+          </button>
+          <button class="theme-option" data-theme="cosmos" aria-label="Cosmos Theme">
+            <span class="theme-preview cosmos"></span>
+            <span>Cosmos</span>
+          </button>
+          <button class="theme-option" data-theme="aurora" aria-label="Aurora Theme">
+            <span class="theme-preview aurora"></span>
+            <span>Aurora</span>
+          </button>
+        </div>
+      </div>
+      <div class="elite-menu-section">
+        <h4>Animation Intensity</h4>
+        <div class="intensity-options">
+          <button class="intensity-option" data-intensity="low" aria-label="Low Intensity">Low</button>
+          <button class="intensity-option" data-intensity="medium" aria-label="Medium Intensity">Medium</button>
+          <button class="intensity-option active" data-intensity="high" aria-label="High Intensity">High</button>
+        </div>
+      </div>
+      <div class="elite-menu-section">
+        <h4>Effects</h4>
+        <div class="effect-toggles">
+          <label class="effect-toggle">
+            <input type="checkbox" id="cursorEffect" checked>
+            <span>Custom Cursor</span>
+          </label>
+          <label class="effect-toggle">
+            <input type="checkbox" id="particleEffect" checked>
+            <span>Click Particles</span>
+          </label>
+          <label class="effect-toggle">
+            <input type="checkbox" id="rippleEffect" checked>
+            <span>Click Ripples</span>
+          </label>
+          <label class="effect-toggle">
+            <input type="checkbox" id="parallaxEffect" checked>
+            <span>Parallax Scroll</span>
+          </label>
+          <label class="effect-toggle">
+            <input type="checkbox" id="revealEffect" checked>
+            <span>Scroll Reveal</span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">Welcome to my world</div>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#projects">Projects</a>
+      <a href="#games">Games</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <button type="button" class="theme-toggle anim-magnetic" id="quickThemeToggle" aria-label="Switch background theme">Theme: Cosmos</button>
+
+    <div class="social-top">
+      <a class="social-link" href="mailto:hello@kushwanth.com">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="4" fill="#d46a31"/><text x="12" y="16" font-size="10" font-weight="700" text-anchor="middle" fill="#fff">@</text></svg>
+        
+      </a>
+      <a class="social-link" href="https://github.com/Kushwanthsai14" target="_blank" rel="noopener">
+        <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="4" fill="#222"/><text x="12" y="16" font-size="10" font-weight="700" text-anchor="middle" fill="#fff">GH</text></svg>
+        
+      </a>
+      <a class="social-link" href="https://www.linkedin.com/in/kushwanth-sai-kumar-507542379/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="4" fill="#0a66c2"/><text x="12" y="16" font-size="10" font-weight="700" text-anchor="middle" fill="#fff">in</text></svg>
+        
+      </a>
+
+      <a class="social-link" href="https://leetcode.com/kushwanth_sai" target="_blank" rel="noopener" aria-label="LeetCode">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="4" fill="#ffa116"/><text x="12" y="16" font-size="10" font-weight="700" text-anchor="middle" fill="#fff">LC</text></svg>
+        
+      </a>
+    </div>
+  </header>
+
+  <div class="stage" aria-hidden="true">
+    <div class="stage-bg stage-bg--1"></div>
+    <div class="stage-bg stage-bg--2"></div>
+    <div class="stage-bg stage-bg--3"></div>
+    <div class="stage-glow"></div>
+  </div>
+
+  <main class="scene" id="mainScene">
+    <div class="scene-inner">
+      <section class="hero" aria-label="Hero">
+        <div class="hero-copy anim-split">
+          <span class="eyebrow" data-anim="reveal">Professional Portfolio</span>
+          <h1 data-anim="reveal">KUSHWANTH<br />SAI KUMAR</h1>
+          <p data-anim="reveal">I design modern, professional portfolio experiences with polished visuals, motion, and a strong personal brand.</p>
+          <div class="hero-actions" data-anim="reveal">
+            <a class="btn btn-primary anim-magnetic" href="#projects">View Projects</a>
+            <a class="btn btn-secondary anim-magnetic" href="#contact">Contact Me</a>
+          </div>
+        </div>
+
+        <div class="hero-visual anim-split" data-anim="reveal">
+          <img class="profile-img" src="mine.jpeg" alt="Kushwanth Sai Kumar" />
+          <div class="hero-card anim-tilt">
+            <div class="card-header">
+              <span>Portfolio Graphic</span>
+              <div class="status active">Live</div>
+            </div>
+            <div class="card-content">
+              <div class="stat">
+                <strong>4+</strong>
+                <span>Projects Completed</span>
+              </div>
+              <div class="stat">
+                <strong>5+</strong>
+                <span>Skills</span>
+              </div>
+              <div class="stat">
+                <strong>6+</strong>
+                <span>Certifications</span>
+              </div>
+            </div>
+
+            <div class="card-graphic"></div>
+          </div>
+        </div>
+
+        <div class="hero-shapes" aria-hidden="true">
+          <span class="shape shape-1"></span>
+          <span class="shape shape-2"></span>
+          <span class="shape shape-3"></span>
+        </div>
+      </section>
+
+      <section class="section about" id="about">
+        <div class="section-head">
+          <span>About Me</span>
+          <h2>Crafting digital experiences with clarity and confidence.</h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-text">
+            <p>Hello, I’m Kushwanth Sai Kumar. I am an Electronics and Communication Engineering graduate with a strong passion for technology and innovation. I have experience in Embedded Systems, IoT, Web Development, and Verilog Design, and I enjoy building practical projects that solve real-world problems. My strengths include problem-solving, teamwork, communication, and presentation skills. I am a quick learner who is always exploring new technologies and continuously improving my technical and professional abilities..</p>
+            <div class="about-details">
+              <div><strong>Field</strong><span>Electronics & Communication</span></div>
+              <div><strong>Focus</strong><span>Web Design & Cyber tools</span></div>
+              <div><strong>Location</strong><span>Veeravalli, India</span></div>
+            
+            </div>
+          </div>
+          <div class="about-card">
+            <div class="about-icon">01</div>
+            <h3>Focused Design</h3>
+            <p>Every section stays balanced, readable, and visually distinct for fast scanning.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section education" id="education">
+        <div class="section-head">
+          <span>Education</span>
+          <h2>Academic timeline — School → Diploma → B.Tech</h2>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item study-card reveal">
+            <div class="timeline-icon">🎓</div>
+            <div class="timeline-content">
+              <strong>High School</strong>
+              <span>Geetanjali High School </span>
+              <p><strong>Points:</strong> 10.0</p>
+              <p><strong>Location:</strong> Veeravalli</p>
+            </div>
+          </div>
+
+          <div class="timeline-item study-card reveal">
+            <div class="timeline-icon">📚</div>
+            <div class="timeline-content">
+              <strong>Diploma</strong>
+              <span>Diploma in Electronics and communication Engineering </span>
+              <p><strong>Institution:</strong> A.A.N.M&V.V.R.S.R</p>
+              <p><strong>Branch:</strong> Electronics</p>
+              <p><strong>Percentage:</strong> 80%</p>
+              <p><strong>Location:</strong> Gudlavalleru,</p>
+            </div>
+          </div>
+
+          <div class="timeline-item study-card reveal">
+            <div class="timeline-icon">🔬</div>
+            <div class="timeline-content">
+              <strong>B.Tech</strong>
+              <span>Electronics & Communication Engineering • Present</span>
+              <p><strong>Institution:</strong> Andhra Loyola Institue Of Engineering And Technology</p>
+              <p><strong>Branch:</strong> ECE</p>
+              <p><strong>CGPA:</strong> 8.2 </p>
+              <p><strong>Location:</strong> Vijayawada</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section certificates" id="certificates">
+        <div class="section-head">
+          <span>Certificates</span>
+          <h2>Verified learning highlights.</h2>
+        </div>
+
+        <div class="cert-grid">
+          <div class="cert-list" role="list">
+            <button class="cert-item" type="button" data-cert-index="0" aria-label="View certificate details: 36 Hours Hackathon" role="listitem" tabindex="0">
+              <div class="cert-item__top">
+                <div class="cert-item__badge">2024</div>
+                <div class="cert-item__issuer">36 Hours Hackathon</div>
+              </div>
+              <div class="cert-item__title">36 Hours Hackathon Certificate</div>
+              <div class="cert-item__meta">Skills: Innovation • Problem Solving • Teamwork</div>
+            </button>
+
+            <button class="cert-item" type="button" data-cert-index="1" aria-label="View certificate details: Google Gemini AI" role="listitem" tabindex="0">
+              <div class="cert-item__top">
+                <div class="cert-item__badge">2024</div>
+                <div class="cert-item__issuer">Google</div>
+              </div>
+              <div class="cert-item__title">Gemini AI Certificate</div>
+              <div class="cert-item__meta">Skills: AI • Machine Learning • NLP</div>
+            </button>
+
+            <button class="cert-item" type="button" data-cert-index="2" aria-label="View certificate details: DBMS" role="listitem" tabindex="0">
+              <div class="cert-item__top">
+                <div class="cert-item__badge">2024</div>
+                <div class="cert-item__issuer">Database Management</div>
+              </div>
+              <div class="cert-item__title">DBMS Certificate</div>
+              <div class="cert-item__meta">Skills: SQL • Database Design • Query Optimization</div>
+            </button>
+
+            <button class="cert-item" type="button" data-cert-index="3" aria-label="View certificate details: Infosys" role="listitem" tabindex="0">
+              <div class="cert-item__top">
+                <div class="cert-item__badge">2024</div>
+                <div class="cert-item__issuer">Infosys</div>
+              </div>
+              <div class="cert-item__title">Python Certificate</div>
+              <div class="cert-item__meta">Skills: Technical Training • Professional Development</div>
+            </button>
+
+            <button class="cert-item" type="button" data-cert-index="4" aria-label="View certificate details: Cyber Security" role="listitem" tabindex="0">
+              <div class="cert-item__top">
+                <div class="cert-item__badge">2023</div>
+                <div class="cert-item__issuer">Cyber Security</div>
+              </div>
+              <div class="cert-item__title">Cyber Security Fundamentals</div>
+              <div class="cert-item__meta">Skills: Threats • Security • OWASP Basics</div>
+            </button>
+          </div>
+
+          <div class="cert-preview" aria-live="polite">
+            <div class="cert-preview__frame">
+              <div class="cert-preview__glow"></div>
+              <div class="cert-preview__content">
+                <div class="cert-preview__kicker">Selected certificate</div>
+                <h3 class="cert-preview__title" id="certPreviewTitle">36 Hours Hackathon Certificate</h3>
+                <div class="cert-preview__issuer" id="certPreviewIssuer">36 Hours Hackathon</div>
+                <p class="cert-preview__desc" id="certPreviewDesc">Participated in an intense 36-hour hackathon, demonstrating innovation, problem-solving skills, and effective teamwork under pressure.</p>
+                <div class="cert-preview__tags" id="certPreviewTags">Innovation • Problem Solving • Teamwork</div>
+                <div class="cert-preview__image-wrap">
+                  <img class="cert-preview__image" id="certPreviewImage" src="36hrs hackaton.jpg" alt="36 Hours Hackathon Certificate">
+                  <div class="cert-preview__image-gloss"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="cert-preview__hint">Tip: Click a certificate to preview details and image.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section projects" id="projects">
+        <div class="section-head">
+          <span>Projects</span>
+          <h2>Selected work ready for your real examples.</h2>
+        </div>
+        <div class="project-grid">
+          <article class="project-card reveal anim-tilt" data-project-title="Traffic Light Controller using Verilog" data-project-desc="Controls the 4-lane road efficiently using Verilog HDL programming." data-project-tech="Verilog • FPGA • Digital Logic">
+            <div class="project-image">
+              <img src="Traffic controller.jpeg" alt="Traffic Light Controller Project">
+            </div>
+            <div class="project-content">
+              <div class="project-top">Traffic Light</div>
+              <h3>Traffic Light Controller using Verilog</h3>
+              <p>Controls the 4-lane road efficiently using Verilog HDL programming.</p>
+              <a href="https://github.com/Kushwanthsai14/Traffic-light-controller-using-verilog" target="_blank" rel="noopener" class="anim-magnetic project-learn">Learn More</a>
+            </div>
+          </article>
+
+          <article class="project-card reveal anim-tilt" data-project-title="Health Monitoring System" data-project-desc="IoT-based health monitoring system that tracks vital signs and provides real-time health data analysis." data-project-tech="IoT • Sensors • Arduino">
+            <div class="project-image">
+              <img src="Health monitoring.jpg" alt="Health Monitoring System Project">
+            </div>
+            <div class="project-content">
+              <div class="project-top">IoT Project</div>
+              <h3>Health Monitoring System</h3>
+              <p>IoT-based health monitoring system that tracks vital signs and provides real-time health data analysis.</p>
+              <a href="#projects" class="anim-magnetic project-learn">Learn More</a>
+            </div>
+          </article>
+
+          <article class="project-card reveal anim-tilt" data-project-title="AI Career Advisor" data-project-desc="AI-powered career guidance system that provides personalized career recommendations based on skills and interests." data-project-tech="AI • Machine Learning • Python">
+            <div class="project-image">
+              <img src="Carrer advisor.jpg" alt="AI Career Advisor Project">
+            </div>
+            <div class="project-content">
+              <div class="project-top">AI Application</div>
+              <h3>AI Career Advisor</h3>
+              <p>AI-powered career guidance system that provides personalized career recommendations based on skills and interests.</p>
+              <a href="#projects" class="anim-magnetic project-learn">Learn More</a>
+            </div>
+          </article>
+
+          <article class="project-card reveal anim-tilt" data-project-title="Portfolio Website" data-project-desc="Modern portfolio website with animated interactions, clean content blocks, and professional structure." data-project-tech="Web • UI/UX • Motion">
+            <div class="project-image">
+              <img src="portfolio.jpg" alt="Portfolio Website Project">
+            </div>
+            <div class="project-content">
+              <div class="project-top">Web Application</div>
+              <h3>Portfolio Website</h3>
+              <p>Modern portfolio website with animated interactions, clean content blocks, and professional structure.</p>
+              <a href="#projects" class="anim-magnetic project-learn">Learn More</a>
+            </div>
+          </article>
+
+          <article class="project-card reveal anim-tilt" data-project-title="Health Awareness GPT" data-project-desc="AI-powered health awareness chatbot that provides accurate health information and guidance using GPT technology." data-project-tech="AI • GPT • Chatbot">
+            <div class="project-image">
+              <img src="medical chatbot.jpg" alt="Health Awareness GPT Project">
+            </div>
+            <div class="project-content">
+              <div class="project-top">AI Chatbot</div>
+              <h3>Health Awareness GPT</h3>
+              <p>AI-powered health awareness chatbot that provides accurate health information and guidance using GPT technology.</p>
+              <a href="#projects" class="anim-magnetic project-learn">Learn More</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section games" id="games">
+        <div class="section-head">
+          <span>Games</span>
+          <h2>Test your skills with challenging games.</h2>
+        </div>
+        
+        <div class="games-grid">
+          <div class="game-card reveal">
+            <div class="game-header">
+              <h3>⚡ Reaction Time Test</h3>
+              <p>Click when the screen turns green!</p>
+            </div>
+            <div class="game-area" id="reactionGame">
+              <div class="game-message" id="reactionMessage">Click to Start</div>
+              <div class="game-result" id="reactionResult"></div>
+            </div>
+            <div class="game-stats">
+              <div class="stat-item">
+                <span>Best Time:</span>
+                <strong id="bestTime">-- ms</strong>
+              </div>
+              <div class="stat-item">
+                <span>Average:</span>
+                <strong id="avgTime">-- ms</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="game-card reveal">
+            <div class="game-header">
+              <h3>🧠 Memory Challenge</h3>
+              <p>Remember the sequence and repeat it!</p>
+            </div>
+            <div class="game-area" id="memoryGame">
+              <div class="memory-grid" id="memoryGrid">
+                <div class="memory-cell" data-index="0"></div>
+                <div class="memory-cell" data-index="1"></div>
+                <div class="memory-cell" data-index="2"></div>
+                <div class="memory-cell" data-index="3"></div>
+                <div class="memory-cell" data-index="4"></div>
+                <div class="memory-cell" data-index="5"></div>
+                <div class="memory-cell" data-index="6"></div>
+                <div class="memory-cell" data-index="7"></div>
+                <div class="memory-cell" data-index="8"></div>
+              </div>
+              <div class="game-message" id="memoryMessage">Click to Start</div>
+              <div class="game-result" id="memoryResult">Level: 1</div>
+            </div>
+            <div class="game-stats">
+              <div class="stat-item">
+                <span>High Score:</span>
+                <strong id="highScore">0</strong>
+              </div>
+              <div class="stat-item">
+                <span>Current Level:</span>
+                <strong id="currentLevel">1</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section contact" id="contact">
+        <div class="project-modal" aria-hidden="true">
+          <div class="project-modal__backdrop" data-close></div>
+          <div class="project-modal__panel" role="dialog" aria-modal="true" aria-label="Project details">
+            <div class="project-modal__header">
+              <div>
+                <div class="project-modal__kicker">Selected Project</div>
+                <h3 class="project-modal__title">Project title</h3>
+              </div>
+              <button type="button" class="project-modal__close anim-magnetic" aria-label="Close" data-close>✕</button>
+            </div>
+            <p class="project-modal__desc">Project description</p>
+            <div class="project-modal__tech">Tech: <span></span></div>
+            <div class="project-modal__actions">
+              <a class="btn btn-primary anim-magnetic" href="#contact">Contact about this</a>
+              <a class="btn btn-secondary anim-magnetic" href="#projects">Back to projects</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <span>Contact</span>
+          <h2>Get in touch for collaboration or opportunities.</h2>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card contact-info">
+            <h3>Let's Connect</h3>
+            <p>
+              Feel free to contact me for collaborations, project discussions,
+              internships, or job opportunities.
+            </p>
+
+            <div class="contact-meta">
+              <div>
+                <strong>Email</strong>
+                <span>kushwanthsaikumar58@gmail.com</span>
+              </div>
+
+              <div>
+                <strong>Phone</strong>
+                <span>+91 9505646436</span>
+              </div>
+
+              <div>
+                <strong>Location</strong>
+                <span>India</span>
+              </div>
+            </div>
+          </div>
+
+          <form
+            action="https://formspree.io/f/mredvdnw"
+            method="POST"
+            class="contact-form"
+          >
+            <label>
+              Name
+              <input
+                type="text"
+                name="name"
+                placeholder="Your Name"
+                required
+              />
+            </label>
+
+            <label>
+              Email
+              <input
+                type="email"
+                name="email"
+                placeholder="Your Email"
+                required
+              />
+            </label>
+
+            <label>
+              Message
+              <textarea
+                name="message"
+                rows="5"
+                placeholder="Tell me about your project..."
+                required
+              ></textarea>
+            </label>
+
+            <button type="submit" class="btn btn-primary">
+              Send Message
+            </button>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="mouse3d.js"></script>
+  <script src="script.js"></script>
+  <script src="games.js"></script>
+</body>
+</html>
+
+
