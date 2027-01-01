@@ -25,18 +25,6 @@ const projects = [
     url: "https://github.com/Kushwanthsai14/Ai-carrer-advisor"
   },
   {
-    title: "SkillBridge",
-    description: "The final version of the SkillBridge project, focused on useful software experiences.",
-    tags: ["Software", "Web"],
-    url: "https://github.com/Kushwanthsai14/SkillBridge-final"
-  },
-  {
-    title: "Medical Chatbot",
-    description: "A chatbot project designed for medical-related questions and information.",
-    tags: ["AI", "Chatbot"],
-    url: "https://github.com/Kushwanthsai14/Medical-chatbot"
-  },
-  {
     title: "CampusConnect AI",
     description: "An AI-focused campus project built to connect information and users.",
     tags: ["AI", "Software"],
