@@ -906,3 +906,44 @@ footer .brand { color: var(--text); }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Pointer glow and hover ring */
+.pointer-effects {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  z-index: 110;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform;
+}
+.pointer-effects.is-visible { opacity: 1; }
+.pointer-effects::before {
+  content: "";
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  left: -120px;
+  top: -120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(184, 255, 61, .13), rgba(114, 233, 209, .045) 40%, transparent 70%);
+}
+.pointer-effects-ring {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  left: -12px;
+  top: -12px;
+  border: 1px solid rgba(184, 255, 61, .65);
+  border-radius: 50%;
+  transition: transform .18s ease, border-color .18s ease;
+}
+.pointer-effects.is-interactive .pointer-effects-ring {
+  transform: scale(1.65);
+  border-color: var(--cyan);
+}
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .pointer-effects { display: none; }
+}

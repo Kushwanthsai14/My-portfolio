@@ -179,3 +179,34 @@ if (!reduceMotion && window.matchMedia("(pointer: fine)").matches) {
     });
   });
 }
+
+if (!reduceMotion && window.matchMedia("(pointer: fine) and (hover: hover)").matches) {
+  const pointerEffect = document.createElement("div");
+  pointerEffect.className = "pointer-effects";
+  pointerEffect.setAttribute("aria-hidden", "true");
+  const pointerRing = document.createElement("span");
+  pointerRing.className = "pointer-effects-ring";
+  pointerEffect.append(pointerRing);
+  document.body.append(pointerEffect);
+
+  window.addEventListener("pointermove", event => {
+    if (event.pointerType !== "mouse") return;
+    pointerEffect.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
+    pointerEffect.classList.add("is-visible");
+    pointerEffect.classList.toggle("is-interactive", Boolean(
+      event.target.closest("a, button, [role='button'], input, textarea, select")
+    ));
+  }, { passive: true });
+
+  window.addEventListener("pointerdown", event => {
+    if (event.pointerType !== "mouse") return;
+    pointerRing.animate([
+      { boxShadow: "0 0 0 0 rgba(184, 255, 61, .55)" },
+      { boxShadow: "0 0 0 18px rgba(184, 255, 61, 0)" }
+    ], { duration: 450, easing: "ease-out" });
+  }, { passive: true });
+
+  const hidePointerEffect = () => pointerEffect.classList.remove("is-visible", "is-interactive");
+  document.documentElement.addEventListener("pointerleave", hidePointerEffect);
+  window.addEventListener("blur", hidePointerEffect);
+}
