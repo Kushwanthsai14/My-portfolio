@@ -43,6 +43,12 @@ const projects = [
     url: "https://github.com/Kushwanthsai14/CampusConnectAI"
   },
   {
+    title: "CareSignal Medical Hub",
+    description: "A medical awareness web app with AI-assisted educational conversations, medicine lookup and multilingual support. Designed for learning, without diagnosis or prescribing.",
+    tags: ["Python", "Flask", "Gemini", "SQLite"],
+    url: "https://github.com/Kushwanthsai14/CareSignal-Medical-Hub"
+  },
+  {
     title: "This Portfolio",
     description: "A responsive, interactive portfolio engineered with semantic HTML, modern CSS and JavaScript.",
     tags: ["HTML", "CSS", "JavaScript"],
@@ -165,22 +171,48 @@ lightbox.addEventListener("click", event => {
 });
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-if (!reduceMotion && window.matchMedia("(pointer: fine)").matches) {
-  document.querySelectorAll(".project-card, .skill-card, .education-card, .certificate-card, .principles article, .timeline-item").forEach(card => {
-    card.classList.add("pointer-card");
-    card.addEventListener("mousemove", event => {
-      const rect = card.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / rect.width - .5;
-      const y = (event.clientY - rect.top) / rect.height - .5;
-      card.style.transform = `perspective(900px) translateY(-4px) rotateX(${y * -3}deg) rotateY(${x * 3}deg)`;
-    });
-    card.addEventListener("mouseleave", () => {
-      card.style.transform = "";
-    });
-  });
+
+if (!reduceMotion) {
+  const progress = document.createElement("div");
+  progress.className = "scroll-progress";
+  progress.setAttribute("aria-hidden", "true");
+  document.body.append(progress);
+
+  let scrollFrame = 0;
+  function updateScrollEffects() {
+    const range = document.documentElement.scrollHeight - window.innerHeight;
+    const fraction = range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 0;
+    progress.style.transform = `scaleX(${fraction})`;
+    document.documentElement.style.setProperty("--portrait-shift", `${Math.min(window.scrollY * .12, 55)}px`);
+    scrollFrame = 0;
+  }
+  function scheduleScrollEffects() {
+    if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScrollEffects);
+  }
+  window.addEventListener("scroll", scheduleScrollEffects, { passive: true });
+  window.addEventListener("resize", scheduleScrollEffects);
+  updateScrollEffects();
 }
 
 if (!reduceMotion && window.matchMedia("(pointer: fine) and (hover: hover)").matches) {
+  document.querySelectorAll(".project-card, .skill-card, .education-card, .certificate-card, .principles article").forEach(card => {
+    card.classList.add("pointer-card");
+    card.addEventListener("pointermove", event => {
+      if (event.pointerType !== "mouse") return;
+      const rect = card.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width;
+      const y = (event.clientY - rect.top) / rect.height;
+      card.style.setProperty("--spot-x", `${x * 100}%`);
+      card.style.setProperty("--spot-y", `${y * 100}%`);
+      card.style.setProperty("--tilt-x", `${(.5 - y) * 5}deg`);
+      card.style.setProperty("--tilt-y", `${(x - .5) * 5}deg`);
+    }, { passive: true });
+    card.addEventListener("pointerleave", () => {
+      card.style.setProperty("--tilt-x", "0deg");
+      card.style.setProperty("--tilt-y", "0deg");
+    });
+  });
+
   const pointerEffect = document.createElement("div");
   pointerEffect.className = "pointer-effects";
   pointerEffect.setAttribute("aria-hidden", "true");
@@ -189,24 +221,56 @@ if (!reduceMotion && window.matchMedia("(pointer: fine) and (hover: hover)").mat
   pointerEffect.append(pointerRing);
   document.body.append(pointerEffect);
 
+  let targetX = 0, targetY = 0, currentX = 0, currentY = 0;
+  let visible = false, frame = 0, lastSpark = 0;
+  function followPointer() {
+    if (!visible) { frame = 0; return; }
+    currentX += (targetX - currentX) * .24;
+    currentY += (targetY - currentY) * .24;
+    pointerEffect.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+    frame = Math.abs(targetX - currentX) + Math.abs(targetY - currentY) > .1
+      ? requestAnimationFrame(followPointer) : 0;
+  }
+  function addSpark(x, y) {
+    const spark = document.createElement("span");
+    spark.className = "pointer-spark";
+    spark.setAttribute("aria-hidden", "true");
+    spark.style.left = `${x}px`;
+    spark.style.top = `${y}px`;
+    document.body.append(spark);
+    const animation = spark.animate([
+      { transform: "translate(0, 0) scale(1)", opacity: .75 },
+      { transform: `translate(${(Math.random() - .5) * 24}px, ${(Math.random() - .5) * 24}px) scale(0)`, opacity: 0 }
+    ], { duration: 420, easing: "ease-out" });
+    animation.onfinish = () => spark.remove();
+  }
   window.addEventListener("pointermove", event => {
     if (event.pointerType !== "mouse") return;
-    pointerEffect.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
+    targetX = event.clientX;
+    targetY = event.clientY;
+    if (!visible) { currentX = targetX; currentY = targetY; }
+    visible = true;
     pointerEffect.classList.add("is-visible");
     pointerEffect.classList.toggle("is-interactive", Boolean(
       event.target.closest("a, button, [role='button'], input, textarea, select")
     ));
+    if (!frame) frame = requestAnimationFrame(followPointer);
+    if (performance.now() - lastSpark > 45) {
+      addSpark(currentX, currentY);
+      lastSpark = performance.now();
+    }
   }, { passive: true });
-
   window.addEventListener("pointerdown", event => {
     if (event.pointerType !== "mouse") return;
     pointerRing.animate([
-      { boxShadow: "0 0 0 0 rgba(184, 255, 61, .55)" },
-      { boxShadow: "0 0 0 18px rgba(184, 255, 61, 0)" }
+      { boxShadow: "0 0 0 0 rgba(184,255,61,.55)" },
+      { boxShadow: "0 0 0 22px rgba(184,255,61,0)" }
     ], { duration: 450, easing: "ease-out" });
   }, { passive: true });
-
-  const hidePointerEffect = () => pointerEffect.classList.remove("is-visible", "is-interactive");
+  function hidePointerEffect() {
+    visible = false;
+    pointerEffect.classList.remove("is-visible", "is-interactive");
+  }
   document.documentElement.addEventListener("pointerleave", hidePointerEffect);
   window.addEventListener("blur", hidePointerEffect);
 }
