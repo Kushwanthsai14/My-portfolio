@@ -59,16 +59,17 @@ const certificates = [
 const projectGrid = document.querySelector("#project-grid");
 const certificateGrid = document.querySelector("#certificate-grid");
 
+// Each card is a real link, so the whole surface supports clicks and keyboard navigation.
 projectGrid.innerHTML = projects.map((project, index) => `
-  <article class="project-card reveal${project.featured ? " featured" : ""}">
+  <a class="project-card reveal${project.featured ? " featured" : ""}" href="${project.url}" target="_blank" rel="noopener" aria-label="Open ${project.title} on GitHub (new tab)">
     <div class="project-top">
       <span class="project-number">${String(index + 1).padStart(2, "0")}</span>
-      <a class="project-link" href="${project.url}" target="_blank" rel="noopener" aria-label="Open ${project.title} on GitHub">↗</a>
+      <span class="project-link" aria-hidden="true">↗</span>
     </div>
     <h3>${project.title}</h3>
     <p>${project.description}</p>
     <div class="tags">${project.tags.map(tag => `<span>${tag}</span>`).join("")}</div>
-  </article>
+  </a>
 `).join("");
 
 certificateGrid.innerHTML = certificates.map(([title, image, issuer]) => `
@@ -116,6 +117,10 @@ const activeObserver = new IntersectionObserver(entries => {
 }, { rootMargin: "-35% 0px -55%", threshold: 0 });
 sections.forEach(section => activeObserver.observe(section));
 
+// Only hide elements for entrance animations when JavaScript is available.
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.documentElement.classList.add("motion-ready");
+}
 const revealObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (!entry.isIntersecting) return;
